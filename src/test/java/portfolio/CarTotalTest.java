@@ -11,6 +11,5 @@ public class CarTotalTest {
 
         int subtotalInCents = unitPriceInCents * quantity;
         Assert.assertEquals(2500, subtotalInCents);
-
     }
 }

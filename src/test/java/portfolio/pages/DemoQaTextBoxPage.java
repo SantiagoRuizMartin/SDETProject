@@ -1,7 +1,6 @@
 package portfolio.pages;
 
 import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -37,19 +36,21 @@ public class DemoQaTextBoxPage {
     public void submit() {
         WebElement button = wait.until(ExpectedConditions.elementToBeClickable(submitButton));
         // Keep the click point away from the page's fixed footer.
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", button);
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", button);
         button.click();
         wait.until(ExpectedConditions.visibilityOfElementLocated(submittedName));
         wait.until(ExpectedConditions.visibilityOfElementLocated(submittedEmail));
     }
 
     public String getSubmittedName() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(submittedName)).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(submittedName))
+                .getText();
     }
 
     public String getSubmittedEmail() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(submittedEmail)).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(submittedEmail))
+                .getText();
     }
 
     private void fill(By locator, String value) {
