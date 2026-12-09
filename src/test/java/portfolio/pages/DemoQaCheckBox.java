@@ -32,22 +32,19 @@ public class DemoQaCheckBox {
     }
 
     public boolean getDesktopCheckBoxStatus() {
-        WebElement checkbox = wait.until(
-                ExpectedConditions.presenceOfElementLocated(desktopCheckbox));
+        WebElement checkbox = wait.until(ExpectedConditions.presenceOfElementLocated(desktopCheckbox));
 
         return "true".equals(checkbox.getDomAttribute("aria-checked"));
     }
 
     public boolean getDocumentsCheckBoxStatus() {
-        WebElement checkbox = wait.until(
-                ExpectedConditions.presenceOfElementLocated(documentsCheckbox));
+        WebElement checkbox = wait.until(ExpectedConditions.presenceOfElementLocated(documentsCheckbox));
 
         return "true".equals(checkbox.getDomAttribute("aria-checked"));
     }
 
     public boolean getDownloadsCheckBoxStatus() {
-        WebElement checkbox = wait.until(
-                ExpectedConditions.presenceOfElementLocated(downloadsCheckbox));
+        WebElement checkbox = wait.until(ExpectedConditions.presenceOfElementLocated(downloadsCheckbox));
 
         return "true".equals(checkbox.getDomAttribute("aria-checked"));
     }

@@ -4,6 +4,33 @@ A browser automation practice project using Java, Cucumber, TestNG, and Selenium
 
 Requires JDK 25 to build and run.
 
+## Pull request checks
+
+`.github/workflows/ci.yml` runs on pull requests, pushes to `main` or `master`,
+and manually from GitHub's Actions tab. It has two independent checks:
+
+- **Format and lint** validates Java formatting with Spotless and runs Checkstyle.
+- **TestNG and Cucumber UI tests** runs the complete `mvn test` suite on Java 25
+  in Chrome. Xvfb supplies a virtual display so the existing browser setup works.
+
+Check and fix Java formatting locally:
+
+```powershell
+mvn spotless:check checkstyle:check
+mvn spotless:apply
+```
+
+Spotless uses a pinned Palantir Java formatter; `apply` edits Java files and
+`check` only validates. Run the check again after applying fixes.
+
+After pushing this workflow, open a pull request to see the checks. Test reports
+are available under **Actions → workflow run → Artifacts → test-reports**, including
+on failures. External DemoQA availability can affect UI results.
+
+To require green checks before merging, configure a branch ruleset in GitHub
+**Settings → Rules → Rulesets** for your default branch. Require pull requests
+and both status checks above (run the workflow once so they appear).
+
 ## Java lint
 
 ```powershell

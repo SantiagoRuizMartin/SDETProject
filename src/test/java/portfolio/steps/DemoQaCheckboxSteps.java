@@ -1,13 +1,12 @@
 package portfolio.steps;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
-
 import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
 import portfolio.pages.DemoQaCheckBox;
 
 public class DemoQaCheckboxSteps {
@@ -52,5 +51,4 @@ public class DemoQaCheckboxSteps {
             driver.quit();
         }
     }
-
 }
