@@ -39,7 +39,7 @@ public class DemoQaTextBoxSteps {
         Assert.assertEquals(textBoxPage.getSubmittedEmail(), "Email:" + email);
     }
 
-    @After("@demoqa")
+    @After
     public void closeBrowser() {
         if (driver != null) {
             driver.quit();
