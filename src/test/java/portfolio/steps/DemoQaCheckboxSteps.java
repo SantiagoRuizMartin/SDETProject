@@ -35,12 +35,12 @@ public class DemoQaCheckboxSteps {
     }
 
     @When("I click on expand all button")
-    public void I_click_on_expand_all_button() {
+    public void iClickOnExpandAllButton() {
         checkBoxPage.clickOnExpandAllButton();
     }
 
     @Then("All the checkboxes should be unchecked")
-    public void All_the_checkboxes_should_be_unchecked() {
+    public void allTheCheckboxesShouldBeUnchecked() {
         Assert.assertFalse(checkBoxPage.getDesktopCheckBoxStatus(), "Desktop checkbox is not unchecked");
         Assert.assertFalse(checkBoxPage.getDocumentsCheckBoxStatus(), "Documents checkbox is not unchecked");
         Assert.assertFalse(checkBoxPage.getDownloadsCheckBoxStatus(), "Downloads checkbox is not unchecked");
