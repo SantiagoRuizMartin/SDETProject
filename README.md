@@ -6,9 +6,12 @@ Requires JDK 25 to build and run.
 
 Run all tests with `mvn test`, or only the Cucumber UI scenarios with:
 
+Run both UI entry points:
+
 ```powershell
-mvn test "-Dtest=RunCucumberTest"
+mvn test "-Dtest=DemoQaTextBoxTest,RunCucumberTest"
 ```
+
 
 Cucumber scenarios live in `src/test/resources/features`, with Selenium step
 definitions in `src/test/java/portfolio/steps/DemoQaTextBoxSteps.java`.
