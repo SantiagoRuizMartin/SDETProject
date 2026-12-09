@@ -4,6 +4,18 @@ A browser automation practice project using Java, Cucumber, TestNG, and Selenium
 
 Requires JDK 25 to build and run.
 
+## Failure screenshots
+
+Failed UI tests save a screenshot before closing Chrome, in unique folders
+under `target/screenshots/`. Cucumber also embeds the screenshot in
+`target/cucumber-report.html`. TestNG logs the screenshot path in its output;
+setup failures are captured too.
+
+GitHub Actions includes these files in the `test-reports` artifact, even when
+tests fail. Screenshot capture errors are logged and browser teardown still runs.
+Successful tests do not generate screenshots. The original failure stack trace
+remains in the test reports.
+
 ## Pull request checks
 
 `.github/workflows/ci.yml` runs on pull requests, pushes to `main` or `master`,
