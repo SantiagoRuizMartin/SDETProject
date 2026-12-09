@@ -1,5 +1,6 @@
 package portfolio;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -15,7 +16,7 @@ public class DemoQaTextBoxTest {
     @BeforeMethod
     public void openForm() {
         driver = new ChromeDriver();
-        driver.manage().window().maximize();
+        driver.manage().window().setSize(new Dimension(1440, 1000));
         textBoxPage = new DemoQaTextBoxPage(driver);
         textBoxPage.open();
     }
