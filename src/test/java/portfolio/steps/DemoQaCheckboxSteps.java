@@ -1,6 +1,7 @@
 package portfolio.steps;
 
 import io.cucumber.java.After;
+import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -9,6 +10,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import portfolio.pages.DemoQaCheckBox;
+import portfolio.support.FailureDiagnostics;
 
 public class DemoQaCheckboxSteps {
     private WebDriver driver;
@@ -47,9 +49,15 @@ public class DemoQaCheckboxSteps {
     }
 
     @After
-    public void closeBrowser() {
+    public void closeBrowser(Scenario scenario) {
         if (driver != null) {
-            driver.quit();
+            try {
+                if (scenario.isFailed()) {
+                    FailureDiagnostics.capture(driver, scenario.getName(), scenario);
+                }
+            } finally {
+                driver.quit();
+            }
         }
     }
 }

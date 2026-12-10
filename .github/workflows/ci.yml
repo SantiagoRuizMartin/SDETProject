@@ -29,7 +29,7 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress spotless:check checkstyle:check
 
   tests:
-    name: TestNG and Cucumber UI tests
+    name: TestNG, Cucumber UI and API tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -53,5 +53,6 @@ jobs:
           path: |
             target/surefire-reports/
             target/cucumber-report.html
+            target/screenshots/
           if-no-files-found: warn
           retention-days: 14
